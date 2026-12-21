@@ -26,7 +26,7 @@ jobs:
     steps:
       -
         name: Expose GitHub Runtime
-        uses: step-security/ghaction-github-runtime@v3
+        uses: step-security/ghaction-github-runtime@v4
       -
         name: Verify runtime environment
         run: |
