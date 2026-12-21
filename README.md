@@ -26,12 +26,12 @@ jobs:
     steps:
       -
         name: Expose GitHub Runtime
-        uses: step-security/ghaction-github-runtime@v3
+        uses: step-security/ghaction-github-runtime@v4
       -
-        name: Env
+        name: Verify runtime environment
         run: |
-          # ACTIONS_RUNTIME_TOKEN, ACTIONS_RUNTIME_URL should be exposed
-          env|sort
+          test -n "$ACTIONS_RUNTIME_TOKEN"
+          test -n "$ACTIONS_RUNTIME_URL"
 ```
 
 ## License

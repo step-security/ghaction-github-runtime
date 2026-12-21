@@ -15,11 +15,11 @@ on:
         description: "Specify the build script to run"
         required: false
         type: string
-        default: "yarn all"  
+        default: "yarn all"
       yarn_version:
         required: false
         type: string
-        default: "3.6.3"
+        default: "4.19.0"
       mode:
         description: "Run mode: cherry-pick or verify"
         required: false
@@ -48,7 +48,7 @@ jobs:
       base_branch: ${{ inputs.base_branch }}
       package_manager: "yarn"
       script: ${{ inputs.script || 'yarn all' }}
-      yarn_version: ${{ inputs.yarn_version || '3.6.3' }}
+      yarn_version: ${{ inputs.yarn_version || '4.19.0' }}
       mode: ${{ github.event_name == 'pull_request' && 'verify' || inputs.mode }}
       node_version: "${{ inputs.node_version || '24' }}"
 

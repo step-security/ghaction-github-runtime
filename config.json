@@ -5,12 +5,12 @@
   "action_type": "node",
   "upstream": {
     "repository": "crazy-max/ghaction-github-runtime",
-    "synced_tag": "v4.0.0",
-    "synced_commit": "04d248b84655b509d8c44dc1d6f990c879747487",
+    "synced_tag": "v4.1.0",
+    "synced_commit": "878d8b7a6623bf7103d29f99dc61bf060c1253a5",
     "archived": false
   },
   "build": {
-    "package_manager": "yarn@4.12.0",
+    "package_manager": "yarn@4.19.0",
     "node_version": "24",
     "script": "all"
   }
