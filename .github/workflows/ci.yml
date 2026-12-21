@@ -19,7 +19,7 @@ on:
 
 jobs:
   github-runtime:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -37,12 +37,13 @@ jobs:
         name: Expose GitHub Runtime
         uses: ./
       -
-        name: Env after
+        name: Verify runtime environment
         run: |
-          env|sort
+          test -n "$ACTIONS_RUNTIME_TOKEN"
+          test -n "$ACTIONS_RUNTIME_URL"
 
   go-actions-cache:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -55,10 +56,6 @@ jobs:
       -
         name: Expose GitHub Runtime
         uses: ./
-      -
-        name: Env after
-        run: |
-          env|sort
       -
         name: Checkout go-actions-cache
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
